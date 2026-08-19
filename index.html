@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de calificaciones · Psicología Social I 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --color-bg: #f3f2f2;
+    --color-surface: #eae9e9;
+    --color-text: #201e1d;
+    --color-accent: #ec3013;
+    --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+    --color-neutral-200: #eae7e7;
+    --color-neutral-700: #605d5d;
+    --color-neutral-800: #444141;
+    --color-accent-100: #fff2ef;
+    --color-accent-600: #dd2b0f;
+    --color-accent-700: #ae1800;
+    --color-accent-800: #7c1405;
+    --font-heading: "Archivo", system-ui, sans-serif;
+    --font-heading-weight: 800;
+    --font-body: "Archivo", system-ui, sans-serif;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+    --radius-md: 0px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--color-bg); color: var(--color-text);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); letter-spacing: -0.015em; margin: 0; }
+  a { color: var(--color-accent-700); text-underline-offset: 3px; }
+  a:hover { color: var(--color-accent); }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+  .wrap { width: min(100%, 940px); margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 48px) 64px; }
+  .kicker { font: 600 11px/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--color-neutral-700); }
+  .kicker-accent { color: var(--color-accent-700); }
+  .rule { height: 2px; background: var(--color-text); }
+  h1 { font-size: clamp(32px, 6.4vw, 54px); line-height: 1.02; letter-spacing: -0.02em; margin: var(--space-3) 0 var(--space-4); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+    font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 15px; line-height: 1.2;
+    border: 1px solid transparent; border-radius: var(--radius-md);
+    background: var(--color-accent); color: var(--color-bg);
+    min-height: 48px; padding: var(--space-2) var(--space-6);
+  }
+  .btn:hover { background: var(--color-accent-600); }
+  .btn:active { background: var(--color-accent-700); }
+  .input {
+    width: 100%; min-height: 48px; padding: 6px 12px; font: inherit; font-size: 17px;
+    color: var(--color-text); caret-color: var(--color-accent); background: var(--color-surface);
+    border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+  }
+  .input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+  .input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: stretch; }
+  .hint { margin: var(--space-3) 0 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700); max-width: 52ch; }
+  .alert {
+    margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4);
+    background: var(--color-accent-100); border: 1px solid var(--color-accent);
+    font-size: 14px; line-height: 1.5; color: var(--color-accent-800); max-width: 60ch;
+  }
+  .tag { display: inline-flex; align-items: center; font-size: 11px; letter-spacing: .02em; padding: 3px 10px; }
+  .tag-accent { background: var(--color-accent-100); color: var(--color-accent-800); }
+  .tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: var(--space-4); }
+  .table th {
+    text-align: left; font: 600 11px/1.2 var(--font-heading); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--color-neutral-700); padding: var(--space-2); border-bottom: 2px solid var(--color-divider);
+  }
+  .table td { padding: var(--space-2); border-bottom: 1px solid var(--color-divider); font-variant-numeric: tabular-nums; }
+  .table td.item { font-weight: 600; font-variant-numeric: normal; }
+  .table td.n { text-align: right; }
+  .table td.max { text-align: right; color: var(--color-neutral-700); }
+  .table tr.total td { border-top: 2px solid var(--color-text); border-bottom: 0; }
+  .table tr.total td.item { font: 600 11px/1.2 var(--font-heading); letter-spacing: .09em; text-transform: uppercase; }
+  .table tr.total td.n { font-weight: 700; }
+
+  .head { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); align-items: baseline; justify-content: space-between; }
+  .head h2 { font-size: clamp(20px, 3.4vw, 28px); line-height: 1.1; }
+  .head .run { font: 500 14px/1.2 var(--font-body); color: var(--color-neutral-700); font-variant-numeric: tabular-nums; }
+  .panel {
+    margin-top: var(--space-6); padding: var(--space-6); background: var(--color-surface);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6) var(--space-8); align-items: start;
+  }
+  .big { font-family: var(--font-heading); font-weight: 800; line-height: .9; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .panel .big { font-size: clamp(52px, 11vw, 84px); margin-top: var(--space-3); }
+  .exact { margin-top: var(--space-2); font-size: 13px; color: var(--color-neutral-700); font-variant-numeric: tabular-nums; }
+  .panel p { margin: 0; font-size: 14px; line-height: 1.55; max-width: 42ch; }
+  .panel p + p { margin-top: var(--space-3); color: var(--color-neutral-700); }
+
+  .scale { position: relative; height: 12px; background: var(--color-neutral-200); border: 1px solid var(--color-divider); }
+  .scale > i { position: absolute; inset: 0 auto 0 0; background: var(--color-text); }
+  .scale > b { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 2px; background: var(--color-accent); }
+  .scale-legend {
+    display: flex; justify-content: space-between; margin-top: var(--space-2);
+    font: 600 10px/1 var(--font-heading); letter-spacing: .08em; color: var(--color-neutral-700);
+  }
+  .scale-legend .mid { color: var(--color-accent-700); }
+
+  .ev { margin-top: var(--space-8); border-top: 2px solid var(--color-text); padding-top: var(--space-4);
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6) var(--space-8); align-items: start; }
+  .ev h3 { font-size: clamp(22px, 3.6vw, 30px); line-height: 1.05; margin-top: var(--space-2); }
+  .ev .note { margin: var(--space-4) 0 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700); }
+  .ev .notarow { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4); }
+  .ev .notarow .big { font-size: clamp(44px, 9vw, 68px); line-height: 1; margin-top: var(--space-2); }
+  .ev .scalewrap { margin-top: var(--space-4); max-width: 320px; }
+  .ev .scale { height: 10px; }
+  .ev .scale > b { top: -3px; bottom: -3px; }
+
+  .legend { margin-top: var(--space-8); border-top: 2px solid var(--color-text); padding-top: var(--space-4); display: grid; gap: var(--space-3); justify-items: start; }
+  .legend p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--color-neutral-800); max-width: 68ch; }
+  .legend p.muted { color: var(--color-neutral-700); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker kicker-accent">Consulta de calificaciones</div>
+  <h1>Psicología Social I 2026</h1>
+  <div class="rule"></div>
+
+  <form id="form" style="padding: var(--space-6) 0 0;">
+    <label class="kicker" for="run-input" style="display: block; margin-bottom: var(--space-3);">Ingresa tu RUN</label>
+    <div class="row">
+      <input id="run-input" class="input" type="text" autocomplete="off" spellcheck="false" placeholder="12.345.678-9" aria-label="RUN" style="flex: 1 1 240px;">
+      <button class="btn" type="submit">Consultar</button>
+    </div>
+    <p class="hint">Con o sin puntos, siempre con guión y dígito verificador. Tus datos no se envían a ningún servidor: la consulta se resuelve en tu propio navegador.</p>
+    <div id="error" hidden></div>
+  </form>
+
+  <div id="resultado"></div>
+
+  <noscript>
+    <p class="alert">Esta consulta necesita JavaScript activado en tu navegador.</p>
+  </noscript>
+
+  <div class="legend">
+    <p><strong>—</strong> en un ítem indica que no fue rendido ni considerado en el cálculo del puntaje.</p>
+    <p>La calificación de cada prueba corresponde al puntaje total obtenido más 1,0. La nota mínima de aprobación es 4,0.</p>
+    <p>La nota final pondera Prueba I 25%, Prueba II 25%, Evaluación III 20% y Ejercicios 30%.</p>
+    <p class="muted">Esta información es referencial y no reemplaza el acta oficial de notas.</p>
+  </div>
+
+</div>
+
+<script src="datos.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var input = document.getElementById('run-input');
+  var errorBox = document.getElementById('error');
+  var out = document.getElementById('resultado');
+
+  function h32(s) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function ks(seed, n) {
+    var s = h32(seed) || 1, o = new Uint8Array(n);
+    for (var i = 0; i < n; i++) { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; o[i] = s & 255; }
+    return o;
+  }
+  function dec(run, c, salt) {
+    var raw = atob(c), b = new Uint8Array(raw.length), i;
+    for (i = 0; i < raw.length; i++) b[i] = raw.charCodeAt(i);
+    var k = ks('k|' + run + '|' + salt, b.length), o = new Uint8Array(b.length);
+    for (i = 0; i < b.length; i++) o[i] = b[i] ^ k[i];
+    return JSON.parse(new TextDecoder().decode(o));
+  }
+  function dvOf(body) {
+    var s = 0, m = 2;
+    for (var i = body.length - 1; i >= 0; i--) { s += (+body[i]) * m; m = m === 7 ? 2 : m + 1; }
+    var r = 11 - (s % 11);
+    return r === 11 ? '0' : r === 10 ? 'K' : String(r);
+  }
+  function fmtRun(n) { return n.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + n.slice(-1); }
+  function f1(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : (Math.round(v * 10) / 10).toFixed(1).replace('.', ','); }
+  function f2(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('.', ','); }
+  function bar(v) { return Math.max(0, Math.min(100, ((v - 1) / 6) * 100)).toFixed(1) + '%'; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function scale(v, cls) {
+    return '<div class="scalewrap"><div class="scale"><i style="width:' + bar(v) + '"></i><b></b></div>' +
+      '<div class="scale-legend"><span>1,0</span><span class="mid">4,0' + (cls === 'full' ? ' APROBACIÓN' : '') + '</span><span>7,0</span></div></div>';
+  }
+
+  function evBlock(e) {
+    var left = '<div><div class="kicker kicker-accent">' + e.w + '% de la nota final</div><h3>' + esc(e.k) + '</h3>';
+    if (e.items && e.items.length) {
+      var rows = e.items.map(function (it) {
+        return '<tr><td class="item">' + esc(it[0]) + '</td><td class="n">' + f1(it[1]) + '</td><td class="max">' + f1(it[2]) + '</td></tr>';
+      }).join('');
+      left += '<table class="table"><thead><tr><th>Ítem</th><th style="text-align:right">Puntaje</th>' +
+        '<th style="text-align:right">Máximo</th></tr></thead><tbody>' + rows +
+        '<tr class="total"><td class="item">Total</td><td class="n">' + f1(e.pts) + '</td><td class="max">' + f1(e.max) + '</td></tr>' +
+        '</tbody></table>';
+    }
+    if (e.sub) left += '<p class="note">' + esc(e.sub) + '</p>';
+    else if (e.pend) left += '<p class="note">Esta evaluación aún no tiene puntajes registrados.</p>';
+    left += '</div>';
+
+    var right = '<div><div class="kicker">Calificación</div><div class="notarow">';
+    if (e.pend) {
+      right += '<span class="tag tag-outline">Pendiente</span>';
+    } else {
+      right += '<div class="big">' + f1(e.nota) + '</div>';
+      if (e.nota < 4) right += '<span class="tag tag-accent">Bajo 4,0</span>';
+    }
+    right += '</div>';
+    if (!e.pend) right += scale(e.nota);
+    right += '</div>';
+
+    return '<div class="ev">' + left + right + '</div>';
+  }
+
+  function render(rec, runTxt) {
+    var pend = rec.ev.filter(function (e) { return e.pend; })
+      .map(function (e) { return e.k + ' (' + e.w + '%)'; }).join(' y ') || 'ninguna';
+    var html = '<div style="margin-top: var(--space-8)">' +
+      '<div class="rule" style="margin-bottom: var(--space-4)"></div>' +
+      '<div class="head"><h2>' + esc(rec.n) + '</h2><span class="run">' + esc(runTxt) + '</span></div>' +
+      '<div class="panel"><div>' +
+        '<div class="kicker">Nota parcial acumulada</div>' +
+        '<div class="big">' + f1(rec.parcial) + '</div>' +
+        '<div class="exact">Sin redondear: ' + f2(rec.parcial) + '</div>' +
+      '</div><div>' +
+        '<p>Promedio ponderado de las evaluaciones ya calificadas, que cubren el ' + rec.wDone + '% de la nota final.</p>' +
+        '<p>Pendientes: ' + esc(pend) + '.</p>' +
+        '<div style="margin-top: var(--space-6)">' + scale(rec.parcial, 'full') + '</div>' +
+      '</div></div>' +
+      rec.ev.map(evBlock).join('') +
+      '</div>';
+    out.innerHTML = html;
+  }
+
+  function fail(msg) {
+    errorBox.className = 'alert';
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+    out.innerHTML = '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.hidden = true;
+    var n = (input.value || '').replace(/[.\-\s]/g, '').toUpperCase();
+    if (!/^\d{7,8}[0-9K]$/.test(n)) {
+      fail('Revisa el formato. Ingresa tu RUN con dígito verificador, por ejemplo 12.345.678-9 o 123456789.');
+      return;
+    }
+    if (dvOf(n.slice(0, -1)) !== n.slice(-1)) {
+      fail('El dígito verificador no corresponde a ese número de RUN.');
+      return;
+    }
+    var D = window.PS1_DATA;
+    if (!D) { fail('No fue posible cargar los datos de calificaciones. Recarga la página.'); return; }
+    var id = h32('id|' + n + '|' + D.s).toString(36);
+    var hit = D.r.filter(function (x) { return x.i === id; })[0];
+    if (!hit) {
+      fail('Ese RUN no aparece en la nómina del curso. Si crees que es un error, comunícate con el profesor.');
+      return;
+    }
+    var rec;
+    try { rec = window.PS1_BUILD(dec(n, hit.c, D.s)); } catch (err) { rec = null; }
+    if (!rec) { fail('No fue posible leer tu información. Inténtalo de nuevo.'); return; }
+    render(rec, fmtRun(n));
+  });
+})();
+</script>
+</body>
+</html>
