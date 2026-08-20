@@ -149,7 +149,7 @@
 
   <div class="legend">
     <p><strong>—</strong> en un ítem indica que no fue rendido ni considerado en el cálculo del puntaje.</p>
-    <p>La calificación de cada prueba corresponde al puntaje total obtenido más 1,0. La nota mínima de aprobación es 4,0.</p>
+    <p>La calificación de cada evaluación es la registrada en la planilla del curso; el detalle de puntajes se muestra como referencia. La nota mínima de aprobación es 4,0.</p>
     <p>La nota final pondera Prueba I 25%, Prueba II 25%, Evaluación III 20% y Ejercicios 30%.</p>
     <p class="muted">Esta información es referencial y no reemplaza el acta oficial de notas.</p>
   </div>
@@ -200,24 +200,26 @@
 
   function evBlock(e) {
     var left = '<div><div class="kicker kicker-accent">' + e.w + '% de la nota final</div><h3>' + esc(e.k) + '</h3>';
-    if (e.items && e.items.length) {
-      var rows = e.items.map(function (it) {
-        return '<tr><td class="item">' + esc(it[0]) + '</td><td class="n">' + f1(it[1]) + '</td><td class="max">' + f1(it[2]) + '</td></tr>';
+    if (e.rows && e.rows.length) {
+      var body = e.rows.map(function (it) {
+        return '<tr><td class="item">' + esc(it[0]) + '</td><td class="n">' + esc(it[1]) + '</td><td class="max">' + esc(it[2]) + '</td></tr>';
       }).join('');
-      left += '<table class="table"><thead><tr><th>Ítem</th><th style="text-align:right">Puntaje</th>' +
-        '<th style="text-align:right">Máximo</th></tr></thead><tbody>' + rows +
-        '<tr class="total"><td class="item">Total</td><td class="n">' + f1(e.pts) + '</td><td class="max">' + f1(e.max) + '</td></tr>' +
-        '</tbody></table>';
+      if (e.total) {
+        body += '<tr class="total"><td class="item">' + esc(e.total[0]) + '</td><td class="n">' +
+          esc(e.total[1]) + '</td><td class="max">' + esc(e.total[2]) + '</td></tr>';
+      }
+      left += '<table class="table"><thead><tr><th>' + esc(e.cols[0]) + '</th>' +
+        '<th style="text-align:right">' + esc(e.cols[1]) + '</th>' +
+        '<th style="text-align:right">' + esc(e.cols[2]) + '</th></tr></thead><tbody>' + body + '</tbody></table>';
     }
     if (e.sub) left += '<p class="note">' + esc(e.sub) + '</p>';
-    else if (e.pend) left += '<p class="note">Esta evaluación aún no tiene puntajes registrados.</p>';
     left += '</div>';
 
     var right = '<div><div class="kicker">Calificación</div><div class="notarow">';
     if (e.pend) {
       right += '<span class="tag tag-outline">Pendiente</span>';
     } else {
-      right += '<div class="big">' + f1(e.nota) + '</div>';
+      right += '<div class="big">' + esc(e.notaTxt) + '</div>';
       if (e.nota < 4) right += '<span class="tag tag-accent">Bajo 4,0</span>';
     }
     right += '</div>';

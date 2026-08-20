@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualizar notas · Psicología Social I 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --color-bg: #f3f2f2; --color-surface: #eae9e9; --color-text: #201e1d; --color-accent: #ec3013;
+    --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
+    --color-neutral-200: #eae7e7; --color-neutral-700: #605d5d; --color-neutral-800: #444141;
+    --color-accent-100: #fff2ef; --color-accent-600: #dd2b0f; --color-accent-700: #ae1800; --color-accent-800: #7c1405;
+    --font-heading: "Archivo", system-ui, sans-serif; --font-body: "Archivo", system-ui, sans-serif;
+    --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.015em; margin: 0; }
+  a { color: var(--color-accent-700); text-underline-offset: 3px; }
+  a:hover { color: var(--color-accent); }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+  .wrap { width: min(100%, 940px); margin: 0 auto; padding: clamp(24px, 5vw, 56px) clamp(20px, 5vw, 48px) 64px; }
+  .kicker { font: 600 11px/1.2 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--color-neutral-700); }
+  .kicker-accent { color: var(--color-accent-700); }
+  .rule { height: 2px; background: var(--color-text); }
+  h1 { font-size: clamp(30px, 5.6vw, 46px); line-height: 1.02; letter-spacing: -0.02em; margin: var(--space-3) 0 var(--space-4); }
+  h2 { font-size: clamp(20px, 3.2vw, 26px); line-height: 1.1; margin-top: var(--space-2); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: flex-start; gap: 6px; cursor: pointer;
+    font-family: var(--font-heading); font-weight: 800; font-size: 15px; line-height: 1.2;
+    border: 1px solid transparent; border-radius: 0; background: var(--color-accent); color: var(--color-bg);
+    min-height: 48px; padding: var(--space-2) var(--space-6); }
+  .btn:hover { background: var(--color-accent-600); }
+  .btn:active { background: var(--color-accent-700); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+  .btn-secondary:hover { background: var(--color-accent-100); border-color: var(--color-accent); color: var(--color-accent-800); }
+  .input, .file { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--color-text);
+    background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: 0; }
+  .input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+  .num { width: 84px; min-height: 40px; padding: 6px 8px; font: inherit; font-variant-numeric: tabular-nums;
+    background: var(--color-bg); border: 1px solid var(--color-divider); border-radius: 0; }
+  .num:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+
+  .step { margin-top: var(--space-8); border-top: 2px solid var(--color-text); padding-top: var(--space-4); }
+  .step[hidden] { display: none; }
+  .hint { margin: var(--space-3) 0 0; font-size: 13px; line-height: 1.5; color: var(--color-neutral-700); max-width: 62ch; }
+  .alert { margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4); background: var(--color-accent-100);
+    border: 1px solid var(--color-accent); font-size: 14px; line-height: 1.5; color: var(--color-accent-800); }
+  .ok { margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4); background: var(--color-surface);
+    border-left: 4px solid var(--color-text); font-size: 14px; line-height: 1.5; }
+  .alert ul, .ok ul { margin: var(--space-2) 0 0; padding-left: 18px; }
+
+  .drop { margin-top: var(--space-4); padding: var(--space-8) var(--space-6); background: var(--color-surface);
+    border: 2px dashed var(--color-divider); display: grid; gap: var(--space-3); justify-items: start; }
+  .drop.over { border-color: var(--color-accent); background: var(--color-accent-100); }
+
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: var(--space-4); }
+  .table th { text-align: left; font: 600 11px/1.2 var(--font-heading); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--color-neutral-700); padding: var(--space-2); border-bottom: 2px solid var(--color-divider); }
+  .table td { padding: var(--space-2); border-bottom: 1px solid var(--color-divider); font-variant-numeric: tabular-nums; vertical-align: middle; }
+  .table td.name { font-variant-numeric: normal; }
+  .table td.n { text-align: right; }
+  .tag { display: inline-flex; align-items: center; font-size: 11px; letter-spacing: .02em; padding: 3px 10px; }
+  .tag-accent { background: var(--color-accent-100); color: var(--color-accent-800); }
+  .tag-outline { border: 1px solid var(--color-divider); color: var(--color-neutral-700); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; background: var(--color-surface); padding: 1px 5px; }
+  ol.pasos { margin: var(--space-4) 0 0; padding-left: 20px; max-width: 68ch; }
+  ol.pasos li { margin-bottom: var(--space-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker kicker-accent">Uso interno del equipo docente</div>
+  <h1>Actualizar notas</h1>
+  <div class="rule"></div>
+  <p class="hint">Arrastra aquí la planilla del curso y descarga el archivo <code>datos.js</code> ya generado. Todo ocurre en este navegador: la planilla no se sube a ningún servidor.</p>
+
+  <div class="step">
+    <div class="kicker">Paso 1</div>
+    <h2>Cargar la planilla</h2>
+    <div class="drop" id="drop">
+      <input class="file" id="file" type="file" accept=".xlsx" aria-label="Planilla .xlsx">
+      <span class="hint" style="margin:0">Formato .xlsx, con la fila de encabezados que contiene RUN, PRIMER APELLIDO, SEGUNDO APELLIDO, NOMBRES y las columnas de ítems.</span>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="step" id="paso2" hidden>
+    <div class="kicker">Paso 2</div>
+    <h2>Revisar evaluaciones</h2>
+    <p class="hint">Los ítems y las calificaciones se leen de la planilla: la nota de cada evaluación es la de su columna NOTA, sin recalcular. Los nombres y las ponderaciones se definen aquí, y quedan guardados para la próxima vez.</p>
+    <table class="table" id="tablaEv">
+      <thead>
+        <tr><th>Evaluación</th><th>Ítems</th><th style="text-align:right">Puntaje por ítem</th><th style="text-align:right">% nota final</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="pesoMsg"></div>
+  </div>
+
+  <div class="step" id="paso3" hidden>
+    <div class="kicker">Paso 3</div>
+    <h2>Verificar y descargar</h2>
+    <div id="resumen"></div>
+    <table class="table" id="tablaAl">
+      <thead><tr><th>Estudiante</th><th>RUN</th><th style="text-align:right">Notas</th><th style="text-align:right">Parcial</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="actions">
+      <button class="btn" id="descargar" type="button">Descargar datos.js</button>
+      <button class="btn btn-secondary" id="copiar" type="button">Copiar al portapapeles</button>
+    </div>
+    <ol class="pasos">
+      <li>En GitHub, abre el repositorio y haz clic en <code>datos.js</code>.</li>
+      <li>Botón de edición (lápiz) → selecciona todo el contenido y pégalo, o usa <em>Add file → Upload files</em> y arrastra el archivo descargado para reemplazarlo.</li>
+      <li>Commit a <code>main</code>. La página queda actualizada en menos de un minuto.</li>
+    </ol>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var SALT = 'psi-social-1-2026';
+  var NOMBRES_DEFECTO = ['Prueba I', 'Prueba II', 'Evaluación III', 'Evaluación IV', 'Evaluación V'];
+  var LS = 'ps1-config-evaluaciones';
+  var estado = { alumnos: [], grupos: [], salida: '' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = $('msg'), drop = $('drop');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function f1(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : (Math.round(v * 10) / 10).toFixed(1).replace('.', ','); }
+  function aviso(html, tipo) { msg.className = tipo || 'alert'; msg.innerHTML = html; }
+
+  function h32(s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function ks(seed, n) { var s = h32(seed) || 1, o = new Uint8Array(n);
+    for (var i = 0; i < n; i++) { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; o[i] = s & 255; } return o; }
+  function enc(run, obj) {
+    var b = new TextEncoder().encode(JSON.stringify(obj)), k = ks('k|' + run + '|' + SALT, b.length), o = '';
+    for (var i = 0; i < b.length; i++) o += String.fromCharCode(b[i] ^ k[i]);
+    return btoa(o);
+  }
+  function dvOf(body) { var s = 0, m = 2;
+    for (var i = body.length - 1; i >= 0; i--) { s += (+body[i]) * m; m = m === 7 ? 2 : m + 1; }
+    var r = 11 - (s % 11); return r === 11 ? '0' : r === 10 ? 'K' : String(r); }
+
+  /* ---------- lectura de .xlsx ---------- */
+  async function inflar(b) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador no puede descomprimir el archivo. Usa Chrome, Edge o Safari actualizados.');
+    return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  async function leerXlsx(file) {
+    var buf = await file.arrayBuffer(), dv = new DataView(buf), by = new Uint8Array(buf), i, eocd = -1;
+    for (i = by.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('El archivo no parece ser un .xlsx válido.');
+    var off = dv.getUint32(eocd + 16, true), n = dv.getUint16(eocd + 10, true), p = off, entradas = [];
+    for (i = 0; i < n; i++) {
+      var nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+      entradas.push({ name: new TextDecoder().decode(by.slice(p + 46, p + 46 + nl)), lh: dv.getUint32(p + 42, true),
+        method: dv.getUint16(p + 10, true), size: dv.getUint32(p + 20, true) });
+      p += 46 + nl + el + cl;
+    }
+    async function sacar(nombre) {
+      var f = entradas.filter(function (e) { return e.name.indexOf(nombre) >= 0; })[0];
+      if (!f) return '';
+      var nl = dv.getUint16(f.lh + 26, true), el = dv.getUint16(f.lh + 28, true), s = f.lh + 30 + nl + el;
+      var d = by.slice(s, s + f.size);
+      return f.method === 0 ? new TextDecoder().decode(d) : await inflar(d);
+    }
+    var ssXml = await sacar('sharedStrings'), hojaXml = await sacar('sheet1.xml');
+    if (!hojaXml) throw new Error('No se encontró la primera hoja del libro.');
+    var textos = (ssXml.match(/<si>[\s\S]*?<\/si>/g) || []).map(function (si) {
+      return (si.match(/<t[^>]*>[\s\S]*?<\/t>/g) || []).map(function (t) { return t.replace(/<[^>]+>/g, ''); }).join('')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    });
+    var filas = {}, rowRe = /<row[^>]*r="(\d+)"[^>]*>([\s\S]*?)<\/row>/g, m;
+    while ((m = rowRe.exec(hojaXml))) {
+      var celdas = {}, cRe = /<c r="([A-Z]+)(\d+)"([^>]*)(?:\/>|>([\s\S]*?)<\/c>)/g, c;
+      while ((c = cRe.exec(m[2]))) {
+        var inner = c[4] || '', vm = inner.match(/<v>([\s\S]*?)<\/v>/);
+        celdas[c[1]] = !vm ? '' : (/t="s"/.test(c[3] || '') ? textos[+vm[1]] : vm[1]);
+      }
+      filas[m[1]] = celdas;
+    }
+    return filas;
+  }
+
+  /* ---------- mapa de columnas por encabezado ---------- */
+  function colIdx(col) { var n = 0; for (var i = 0; i < col.length; i++) n = n * 26 + (col.charCodeAt(i) - 64); return n; }
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim().toUpperCase(); }
+
+  function mapear(filas) {
+    var nums = Object.keys(filas).map(Number).sort(function (a, b) { return a - b; }), hr = null, i;
+    for (i = 0; i < nums.length; i++) {
+      var f = filas[nums[i]];
+      for (var k in f) if (norm(f[k]) === 'RUN') { hr = nums[i]; break; }
+      if (hr) break;
+    }
+    if (!hr) throw new Error('No se encontró la columna RUN en ninguna fila de encabezados.');
+    var enc = filas[hr], cols = Object.keys(enc).sort(function (a, b) { return colIdx(a) - colIdx(b); });
+    var map = { run: null, ap1: null, ap2: null, nom: null }, grupos = [], actual = [];
+    cols.forEach(function (col) {
+      var t = norm(enc[col]);
+      if (t === 'RUN') map.run = col;
+      else if (t === 'PRIMER APELLIDO') map.ap1 = col;
+      else if (t === 'SEGUNDO APELLIDO') map.ap2 = col;
+      else if (t === 'NOMBRES') map.nom = col;
+      else if (/^NOTA\s*\d*$/.test(t)) { if (actual.length) { grupos.push({ items: actual, nota: col }); actual = []; } }
+      else if (/^[A-ZÁÉÍÓÚÑ]{1,3}\s*\d+$/.test(t)) actual.push({ col: col, label: t.replace(/\s+/g, '') });
+    });
+    if (actual.length) grupos.push({ items: actual, nota: null });
+    if (!map.run) throw new Error('Falta la columna RUN.');
+    if (!grupos.length) throw new Error('No se detectaron columnas de ítems (P1, P2, E1…).');
+    return { hr: hr, map: map, grupos: grupos };
+  }
+
+  function valor(v) {
+    if (v === '' || v === undefined || v === null) return null;
+    var t = String(v).trim();
+    if (t === '—' || t === '-' || t === '') return null;
+    var n = Number(t.replace(',', '.'));
+    return isNaN(n) ? null : Math.round(n * 10) / 10;
+  }
+
+  /* ---------- configuración de evaluaciones ---------- */
+  function configPorDefecto(grupos) {
+    var guardada = null;
+    try { guardada = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { guardada = null; }
+    if (Array.isArray(guardada)) guardada = { items: guardada, extra: null };
+    var items = (guardada && guardada.items) || [];
+    var cfg = grupos.map(function (g, i) {
+      var tipoN = g.items.every(function (it) { return /^E\d+$/.test(it.label); });
+      var prev = items[i];
+      return {
+        k: (prev && prev.k) || NOMBRES_DEFECTO[i] || ('Evaluación ' + (i + 1)),
+        w: prev && typeof prev.w === 'number' ? prev.w : [25, 25, 20][i] !== undefined ? [25, 25, 20][i] : 0,
+        t: tipoN ? 'n' : 'p',
+        d: i,
+        labels: g.items.map(function (it) { return it.label; }),
+        max: prev && prev.max ? prev.max : 2,
+        pesos: tipoN ? (prev && prev.pesos && prev.pesos.length === g.items.length ? prev.pesos : repartir(g.items.length)) : null
+      };
+    });
+    var extra = guardada && guardada.extra;
+
+    cfg.push({ k: (extra && extra.k) || 'Ejercicios', w: extra && typeof extra.w === 'number' ? extra.w : 30, t: 'x' });
+    return cfg;
+  }
+  function repartir(n) {
+    if (n === 2) return [40, 60];
+    var base = Math.round(100 / n), out = [];
+    for (var i = 0; i < n; i++) out.push(i === n - 1 ? 100 - base * (n - 1) : base);
+    return out;
+  }
+
+  function pintarConfig(cfg) {
+    var tb = $('tablaEv').querySelector('tbody');
+    tb.innerHTML = cfg.map(function (e, i) {
+      var items = e.t === 'x' ? '<span class="tag tag-outline">Sin columnas en la planilla</span>'
+        : e.labels.join(' · ') + (e.t === 'n' ? ' <span class="tag tag-outline">calificaciones</span>' : '');
+      var col3 = e.t === 'p' ? '<input class="num" type="number" step="0.1" min="0" data-i="' + i + '" data-f="max" value="' + e.max + '">'
+        : e.t === 'n' ? '<input class="input num" style="width:120px" type="text" data-i="' + i + '" data-f="pesos" value="' + e.pesos.join('/') + '" aria-label="Ponderación interna">'
+        : '—';
+      return '<tr><td class="name"><input class="input" type="text" data-i="' + i + '" data-f="k" value="' + esc(e.k) + '" style="min-height:40px;padding:6px 8px"></td>' +
+        '<td class="name">' + items + '</td>' +
+        '<td class="n">' + col3 + '</td>' +
+        '<td class="n"><input class="num" type="number" step="1" min="0" max="100" data-i="' + i + '" data-f="w" value="' + e.w + '"></td></tr>';
+    }).join('');
+    tb.addEventListener('input', function (ev) {
+      var el = ev.target, i = el.getAttribute('data-i'), f = el.getAttribute('data-f');
+      if (i === null || !f) return;
+      var e = estado.cfg[+i];
+      if (f === 'k') e.k = el.value;
+      else if (f === 'w') e.w = Number(el.value) || 0;
+      else if (f === 'max') e.max = Number(el.value) || 2;
+      else if (f === 'pesos') e.pesos = el.value.split(/[\/,\s]+/).map(Number).filter(function (n) { return !isNaN(n); });
+      recalcular();
+    });
+  }
+
+  /* ---------- cálculo (misma lógica que datos.js) ---------- */
+  function construir(rec, cfg) {
+    var ev = cfg.map(function (e) {
+      var vals = (e.d === undefined ? [] : ((rec[1] || [])[e.d] || []));
+      var nota = (e.d === undefined ? null : (rec[2] || [])[e.d]);
+      var labels = e.labels || [];
+      var hay = labels.filter(function (l, i) { return vals[i] !== null && vals[i] !== undefined; }).length;
+      var o = { k: e.k, w: e.w, nota: null, pend: true };
+      if (hay && nota !== null && nota !== undefined) { o.nota = nota; o.pend = false; }
+      return o;
+    });
+    var hechas = ev.filter(function (e) { return !e.pend; });
+    var wd = hechas.reduce(function (a, e) { return a + e.w; }, 0);
+    return { ev: ev, wDone: wd, parcial: wd ? hechas.reduce(function (a, e) { return a + e.nota * e.w; }, 0) / wd : 0 };
+  }
+
+  function fuenteBuild() {
+    return 'window.PS1_BUILD=function(rec){\n' +
+'  function f1(v){ return (v===null||v===undefined||isNaN(v))? \'\\u2014\' : (Math.round(v*10)/10).toFixed(1).replace(\'.\',\',\'); }\n' +
+'  var ev=window.PS1_CFG.map(function(e){\n' +
+'    var vals=(e.d===undefined?[]:((rec[1]||[])[e.d]||[]));\n' +
+'    var notaHoja=(e.d===undefined?null:(rec[2]||[])[e.d]);\n' +
+'    var labels=e.labels||[];\n' +
+'    var got=labels.map(function(l,i){ var v=vals[i]; return (v===undefined?null:v); });\n' +
+'    var hay=got.filter(function(v){return v!==null;}).length;\n' +
+'    var o={k:e.k,w:e.w,cols:null,rows:[],total:null,nota:null,notaTxt:\'\\u2014\',pend:true,sub:e.sub||\'\'};\n' +
+'    if(e.t===\'p\'){\n' +
+'      o.cols=[\'\\u00cdtem\',\'Puntaje\',\'M\\u00e1ximo\'];\n' +
+'      o.rows=labels.map(function(l,i){ return [l, f1(got[i]), f1(e.max)]; });\n' +
+'      if(hay){\n' +
+'        var pts=Math.round(got.reduce(function(a,v){return a+(v||0);},0)*10)/10;\n' +
+'        o.total=[\'Total\', f1(pts), f1(hay*e.max)];\n' +
+'      }\n' +
+'    } else if(e.t===\'n\'){\n' +
+'      o.cols=[\'Secci\\u00f3n\',\'Calificaci\\u00f3n\',\'Ponderaci\\u00f3n\'];\n' +
+'      o.rows=labels.map(function(l,i){ return [l, f1(got[i]), e.pesos[i]+\'%\']; });\n' +
+'    }\n' +
+'    if(hay&&notaHoja!==null&&notaHoja!==undefined){\n' +
+'      o.nota=notaHoja; o.notaTxt=f1(notaHoja); o.pend=false;\n' +
+'    } else if(hay){ o.sub=o.sub||\'La calificaci\\u00f3n de esta evaluaci\\u00f3n a\\u00fan no est\\u00e1 registrada.\'; }\n' +
+'    if(o.pend&&!o.sub) o.sub=\'Esta evaluaci\\u00f3n a\\u00fan no tiene calificaciones registradas.\';\n' +
+'    return o;\n' +
+'  });\n' +
+'  var done=ev.filter(function(e){return !e.pend;});\n' +
+'  var wDone=done.reduce(function(a,e){return a+e.w;},0);\n' +
+'  var parcial=wDone? done.reduce(function(a,e){return a+e.nota*e.w;},0)/wDone : 0;\n' +
+'  return {n:rec[0],ev:ev,wDone:wDone,parcial:Math.round(parcial*1000)/1000};\n' +
+'};';
+  }
+
+  function recalcular() {
+    var cfg = estado.cfg, alumnos = estado.alumnos;
+    var suma = cfg.reduce(function (a, e) { return a + (e.w || 0); }, 0);
+    $('pesoMsg').className = suma === 100 ? 'ok' : 'alert';
+    $('pesoMsg').innerHTML = suma === 100
+      ? 'Las ponderaciones suman 100%.'
+      : 'Las ponderaciones suman ' + suma + '%. Ajústalas hasta llegar a 100% antes de publicar.';
+
+    var tb = $('tablaAl').querySelector('tbody'), filas = [];
+    alumnos.forEach(function (a) {
+      var r = construir(a.rec, cfg);
+      var notas = r.ev.map(function (e) { return e.pend ? '—' : f1(e.nota); }).join('  ');
+      filas.push('<tr><td class="name">' + esc(a.rec[0]) + '</td><td>' + esc(a.runTxt) + '</td>' +
+        '<td class="n">' + notas + '</td><td class="n"><strong>' + f1(r.parcial) + '</strong></td></tr>');
+    });
+    tb.innerHTML = filas.join('');
+
+    var payload = alumnos.map(function (a) { return { i: h32('id|' + a.run + '|' + SALT).toString(36), c: enc(a.run, a.rec) }; });
+    var limpio = cfg.map(function (e) {
+      var o = { k: e.k, w: e.w, t: e.t };
+      if (e.t !== 'x') { o.d = e.d; o.labels = e.labels; }
+      if (e.t === 'p') o.max = e.max;
+      if (e.t === 'n') o.pesos = e.pesos;
+      return o;
+    });
+    var hoy = new Date().toISOString().slice(0, 10);
+    estado.salida = '// Generado desde la planilla del curso el ' + hoy + '. No editar a mano: usar actualizar.html.\n' +
+      'window.PS1_DATA={s:"' + SALT + '",r:' + JSON.stringify(payload) + '};\n' +
+      'window.PS1_CFG=' + JSON.stringify(limpio) + ';\n' + fuenteBuild() + '\n';
+
+    try {
+      var x = cfg.filter(function (e) { return e.t === 'x'; })[0];
+      var guardar = {
+        items: cfg.filter(function (e) { return e.t !== 'x'; }).map(function (e) { return { k: e.k, w: e.w, max: e.max, pesos: e.pesos }; }),
+        extra: x ? { k: x.k, w: x.w } : null
+      };
+      localStorage.setItem(LS, JSON.stringify(guardar));
+    } catch (e) { /* sin persistencia */ }
+  }
+
+  /* ---------- flujo ---------- */
+  async function procesar(file) {
+    aviso('Leyendo la planilla…', 'ok');
+    var filas, plan;
+    try { filas = await leerXlsx(file); plan = mapear(filas); }
+    catch (e) { aviso('No fue posible leer la planilla. ' + esc(e.message)); return; }
+
+    var nums = Object.keys(filas).map(Number).sort(function (a, b) { return a - b; });
+    var alumnos = [], avisos = [], vistos = {};
+    nums.forEach(function (n) {
+      if (n <= plan.hr) return;
+      var f = filas[n], crudo = f[plan.map.run];
+      if (!crudo || !String(crudo).trim()) return;
+      var run = String(crudo).replace(/[.\-\s]/g, '').toUpperCase();
+      var nombre = [f[plan.map.nom], f[plan.map.ap1], f[plan.map.ap2]].filter(Boolean).join(' ').trim();
+      if (!/^\d{7,8}[0-9K]$/.test(run)) { avisos.push('Fila ' + n + ': RUN con formato inesperado (' + esc(crudo) + '). No se incluyó.'); return; }
+      if (dvOf(run.slice(0, -1)) !== run.slice(-1)) avisos.push('Fila ' + n + ': el dígito verificador de ' + esc(crudo) + ' no calza. Se incluyó igual.');
+      if (vistos[run]) { avisos.push('Fila ' + n + ': RUN repetido (' + esc(crudo) + '). Se conservó la primera aparición.'); return; }
+      vistos[run] = true;
+      if (!nombre) avisos.push('Fila ' + n + ': sin nombre.');
+      var rec = [nombre, [], []];
+      plan.grupos.forEach(function (g) {
+        var vals = g.items.map(function (it) { return valor(f[it.col]); });
+        var hay = vals.filter(function (v) { return v !== null; }).length;
+        rec[1].push(vals);
+        rec[2].push(hay && g.nota ? valor(f[g.nota]) : null);
+      });
+      alumnos.push({ run: run, runTxt: run.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + run.slice(-1), rec: rec });
+    });
+
+    if (!alumnos.length) { aviso('No se encontraron estudiantes bajo la fila de encabezados.'); return; }
+
+    estado.alumnos = alumnos;
+    estado.cfg = configPorDefecto(plan.grupos);
+    var sinNota = plan.grupos.filter(function (g) { return !g.nota; }).length;
+    if (sinNota) avisos.push(sinNota + ' evaluación(es) sin columna NOTA: quedarán como pendientes hasta que exista la calificación.');
+    aviso('<strong>' + alumnos.length + ' estudiantes leídos.</strong> ' +
+      plan.grupos.length + ' evaluaciones con ítems detectadas en la planilla. ' +
+      'Las calificaciones se toman de las columnas NOTA, tal como están en la planilla.' +
+      (avisos.length ? '<ul><li>' + avisos.join('</li><li>') + '</li></ul>' : ''), avisos.length ? 'alert' : 'ok');
+
+    pintarConfig(estado.cfg);
+    $('paso2').hidden = false;
+    $('paso3').hidden = false;
+    recalcular();
+    $('resumen').className = 'ok';
+    $('resumen').innerHTML = 'Revisa que las notas de esta tabla coincidan con tu planilla. El archivo generado contiene ' +
+      alumnos.length + ' registros ofuscados: no incluye nombres ni notas en texto legible.';
+  }
+
+  $('file').addEventListener('change', function (e) { if (e.target.files[0]) procesar(e.target.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (t) {
+    drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) procesar(f);
+  });
+
+  $('descargar').addEventListener('click', function () {
+    if (!estado.salida) return;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([estado.salida], { type: 'text/javascript' }));
+    a.download = 'datos.js';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('copiar').addEventListener('click', function () {
+    if (!estado.salida) return;
+    var btn = $('copiar');
+    navigator.clipboard.writeText(estado.salida).then(function () {
+      btn.textContent = 'Copiado';
+      setTimeout(function () { btn.textContent = 'Copiar al portapapeles'; }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
