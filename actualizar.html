@@ -297,7 +297,8 @@
       var labels = e.labels || [];
       var hay = labels.filter(function (l, i) { return vals[i] !== null && vals[i] !== undefined; }).length;
       var o = { k: e.k, w: e.w, nota: null, pend: true };
-      if (hay && nota !== null && nota !== undefined) { o.nota = nota; o.pend = false; }
+      var lista = (e.t === 'n') ? (hay === labels.length) : (hay > 0);
+      if (lista && nota !== null && nota !== undefined) { o.nota = nota; o.pend = false; }
       return o;
     });
     var hechas = ev.filter(function (e) { return !e.pend; });
@@ -326,9 +327,10 @@
 '      o.cols=[\'Secci\\u00f3n\',\'Calificaci\\u00f3n\',\'Ponderaci\\u00f3n\'];\n' +
 '      o.rows=labels.map(function(l,i){ return [l, f1(got[i]), e.pesos[i]+\'%\']; });\n' +
 '    }\n' +
-'    if(hay&&notaHoja!==null&&notaHoja!==undefined){\n' +
+'    var lista=(e.t===\'n\')?(hay===labels.length):(hay>0);\n' +
+'    if(lista&&notaHoja!==null&&notaHoja!==undefined){\n' +
 '      o.nota=notaHoja; o.notaTxt=f1(notaHoja); o.pend=false;\n' +
-'    } else if(hay){ o.sub=o.sub||\'La calificaci\\u00f3n de esta evaluaci\\u00f3n a\\u00fan no est\\u00e1 registrada.\'; }\n' +
+'    } else if(hay){ o.sub=o.sub||((e.t===\'n\'&&hay<labels.length)?\'La calificaci\\u00f3n se registrar\\u00e1 cuando todas las secciones est\\u00e9n evaluadas.\':\'La calificaci\\u00f3n de esta evaluaci\\u00f3n a\\u00fan no est\\u00e1 registrada.\'); }\n' +
 '    if(o.pend&&!o.sub) o.sub=\'Esta evaluaci\\u00f3n a\\u00fan no tiene calificaciones registradas.\';\n' +
 '    return o;\n' +
 '  });\n' +
