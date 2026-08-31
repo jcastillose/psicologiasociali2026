@@ -209,7 +209,7 @@
     }
     if (!hr) throw new Error('No se encontró la columna RUN en ninguna fila de encabezados.');
     var enc = filas[hr], cols = Object.keys(enc).sort(function (a, b) { return colIdx(a) - colIdx(b); });
-    var map = { run: null, ap1: null, ap2: null, nom: null }, grupos = [], actual = [];
+    var map = { run: null, ap1: null, ap2: null, nom: null }, grupos = [], actual = [], extras = [];
     cols.forEach(function (col) {
       var t = norm(enc[col]);
       if (t === 'RUN') map.run = col;
@@ -218,11 +218,12 @@
       else if (t === 'NOMBRES') map.nom = col;
       else if (/^NOTA\s*\d*$/.test(t)) { if (actual.length) { grupos.push({ items: actual, nota: col }); actual = []; } }
       else if (/^[A-ZÁÉÍÓÚÑ]{1,3}\s*\d+$/.test(t)) actual.push({ col: col, label: t.replace(/\s+/g, '') });
+      else if (!t && grupos.length) extras.push(col);
     });
     if (actual.length) grupos.push({ items: actual, nota: null });
     if (!map.run) throw new Error('Falta la columna RUN.');
     if (!grupos.length) throw new Error('No se detectaron columnas de ítems (P1, P2, E1…).');
-    return { hr: hr, map: map, grupos: grupos };
+    return { hr: hr, map: map, grupos: grupos, extraNota: extras[0] || null };
   }
 
   function valor(v) {
@@ -254,7 +255,7 @@
     });
     var extra = guardada && guardada.extra;
 
-    cfg.push({ k: (extra && extra.k) || 'Ejercicios', w: extra && typeof extra.w === 'number' ? extra.w : 30, t: 'x' });
+    cfg.push({ k: (extra && extra.k) || 'Ejercicios', w: extra && typeof extra.w === 'number' ? extra.w : 30, t: 'x', d: grupos.length });
     return cfg;
   }
   function repartir(n) {
@@ -297,7 +298,7 @@
       var labels = e.labels || [];
       var hay = labels.filter(function (l, i) { return vals[i] !== null && vals[i] !== undefined; }).length;
       var o = { k: e.k, w: e.w, nota: null, pend: true };
-      var lista = (e.t === 'n') ? (hay === labels.length) : (hay > 0);
+      var lista = (e.t === 'n') ? (hay === labels.length) : (e.t === 'x' ? true : (hay > 0));
       if (lista && nota !== null && nota !== undefined) { o.nota = nota; o.pend = false; }
       return o;
     });
@@ -327,7 +328,7 @@
 '      o.cols=[\'Secci\\u00f3n\',\'Calificaci\\u00f3n\',\'Ponderaci\\u00f3n\'];\n' +
 '      o.rows=labels.map(function(l,i){ return [l, f1(got[i]), e.pesos[i]+\'%\']; });\n' +
 '    }\n' +
-'    var lista=(e.t===\'n\')?(hay===labels.length):(hay>0);\n' +
+'    var lista=(e.t===\'n\')?(hay===labels.length):(e.t===\'x\'?true:(hay>0));\n' +
 '    if(lista&&notaHoja!==null&&notaHoja!==undefined){\n' +
 '      o.nota=notaHoja; o.notaTxt=f1(notaHoja); o.pend=false;\n' +
 '    } else if(hay){ o.sub=o.sub||((e.t===\'n\'&&hay<labels.length)?\'La calificaci\\u00f3n se registrar\\u00e1 cuando todas las secciones est\\u00e9n evaluadas.\':\'La calificaci\\u00f3n de esta evaluaci\\u00f3n a\\u00fan no est\\u00e1 registrada.\'); }\n' +
@@ -408,6 +409,8 @@
         rec[1].push(vals);
         rec[2].push(hay && g.nota ? valor(f[g.nota]) : null);
       });
+      rec[1].push([]);
+      rec[2].push(plan.extraNota ? valor(f[plan.extraNota]) : null);
       alumnos.push({ run: run, runTxt: run.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '-' + run.slice(-1), rec: rec });
     });
 
